@@ -6,7 +6,7 @@ A tabbed news widget for [Übersicht](http://tracesof.net/uebersicht/). It shows
 
 ## Screenshot
 
-![Screenshot](screenshots/screenshot.png)
+![Screenshot](screenshot.png)
 
 ## Location (Local tab)
 
