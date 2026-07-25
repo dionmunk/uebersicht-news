@@ -2,33 +2,50 @@
 
 [![Creative Commons](https://flat.badgen.net/badge/license/CC-BY-NC-4.0/orange)](https://creativecommons.org/licenses/by-nc/4.0/)
 
-A tabbed news widget for [Übersicht](http://tracesof.net/uebersicht/). It shows **Local**, **US**, and **World** headlines pulled from Google News RSS feeds (no API key required), refreshed hourly. Tabs auto-cycle, and clicking a headline opens the article in your default browser. Colors are theme-aware, with sensible built-in defaults, so the widget works on its own.
+A tabbed news widget for [Übersicht](http://tracesof.net/uebersicht/). It shows **Local**, **US**, **World**, **Business**, **Technology**, **Entertainment**, **Sports**, **Science**, and **Health** headlines pulled from Google News RSS feeds (no API key required). The tabs auto-cycle on a timer, with a small countdown ring in the corner showing when the next one is due; hovering the widget pauses it so you can read. You can also swipe (or scroll) through the tab strip and click any tab, and the headlines slide across as tabs change. Clicking a headline opens the article in your default browser. Colors are theme-aware, with sensible built-in defaults, so the widget works on its own.
 
 ## Screenshot
 
 ![Screenshot](screenshot.png)
 
-## Location (Local tab)
+## Local news (Local tab)
 
-The Local tab searches Google News for your city, which is auto-detected from your public IP via [ipinfo.io](https://ipinfo.io) (the same approach many weather widgets use). If you'd rather not rely on IP detection, or it guesses wrong, pin your city in `news.widget/lib/news.sh`:
+The Local tab can use a news source you provide, or fall back to the city detected from your IP.
 
-```bash
-CITY="Your City"
-```
+- **Recommended: a direct link.** On [news.google.com](https://news.google.com), open the local section it suggests for you, copy the page URL, and paste it into `news.widget/lib/news.sh`:
+
+  ```bash
+  LOCAL_URL="https://news.google.com/topics/…?hl=en-US&gl=US&ceid=US:en"
+  ```
+
+  A normal Google News page URL is fine; the script converts it to the RSS feed automatically. Any other RSS feed URL (for example your local paper's) works too.
+
+- **Fallback: your city.** If `LOCAL_URL` is left blank, the Local tab searches Google News for your city, auto-detected from your public IP via [ipinfo.io](https://ipinfo.io) (the same approach many weather widgets use). To override a wrong guess, pin your city in the same file:
+
+  ```bash
+  CITY="Your City"
+  ```
 
 ## Options
 
 At the top of `index.coffee`:
 
 ```coffeescript
-  # Default tab shown ('local' | 'us' | 'world'); also persists across refreshes.
+  # How often to re-fetch the feeds. Written as <minutes> * 60 * 1000, so edit
+  # the leading number to set the interval in minutes.
+  refreshFrequency: 60 * 60 * 1000   # 60 minutes
+
+  # Default tab shown; also persists your selection across refreshes.
   activeTab: 'local'
 
   # Max headlines shown per tab.
   maxItems: 7
+
+  # Seconds to stay on each tab before auto-advancing to the next.
+  cycleSeconds: 30
 ```
 
-`lib/news.sh` holds the Google News topic ids for the US and World feeds if you want to swap them for different Google News topics.
+The category tabs come from Google News topic ids in `lib/news.sh`. To add, remove, or reorder tabs, edit the `topics` list there and the matching `tabs` array in `index.coffee` (the keys must match).
 
 ## How headline links open
 
