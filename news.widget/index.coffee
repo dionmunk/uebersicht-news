@@ -41,7 +41,7 @@ style: """
   left 670px
 
   color var(--text, #fff)
-  text-shadow: 0 1px 1px rgba(20, 1, 1, 0.10)
+  text-shadow: 0 1px 1px rgba(20, 1, 1, 0.2)
   font-family -apple-system, BlinkMacSystemFont, system-ui, sans-serif   // macOS system font (San Francisco)
 
   .panel
