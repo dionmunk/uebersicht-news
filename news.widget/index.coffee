@@ -6,8 +6,11 @@
 
 command: "news.widget/lib/news.sh"
 
+# Enable or disable this widget.
+widgetEnabled: true   # true | false
+
 # How often to re-fetch the news feeds. Übersicht expects milliseconds, so this is
-# written as <minutes> * 60 * 1000 — edit the leading number to set the minutes.
+# written as <minutes> * 60 * 1000, so edit the leading number to set the minutes.
 refreshFrequency: 60 * 60 * 1000   # 60 minutes
 
 # Default tab shown; also persists the user's current selection between refreshes.
@@ -25,6 +28,7 @@ NOISE_TITLE:  /\bobituary\b|\bfor sale\b|\bfor rent\b/i
 
 tabs: [
   { key: 'local',         label: 'Local' }
+  { key: 'top',           label: 'Top' }
   { key: 'us',            label: 'US' }
   { key: 'world',         label: 'World' }
   { key: 'business',      label: 'Business' }
@@ -370,6 +374,11 @@ renderActive: (domEl) ->
   @_slideTimer = setTimeout (-> $old.remove()), 400
 
 update: (output, domEl) ->
+  # Hide entirely when disabled.
+  if not @widgetEnabled
+    $(domEl).css('display', 'none')
+    return
+  $(domEl).css('display', '')
   max = @maxItems ? 7
   @data = {}
   @data[t.key] = [] for t in @tabs

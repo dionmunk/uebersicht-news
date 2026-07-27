@@ -61,6 +61,7 @@ fi
 # Fixed Google News category topics: "tabkey|topic-id". To add or reorder tabs,
 # edit this list AND the `tabs` array in index.coffee (keys must match).
 topics=(
+  "top|CAAqJggKIiBDQkFTRWdvSUwyMHZNRFZxYUdjU0FtVnVHZ0pWVXlnQVAB"
   "us|CAAqIggKIhxDQkFTRHdvSkwyMHZNRGxqTjNjd0VnSmxiaWdBUAE"
   "world|CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx1YlY4U0FtVnVHZ0pWVXlnQVAB"
   "business|CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB"
