@@ -40,9 +40,9 @@ tabs: [
 ]
 
 style: """
-  // grid: col 3 · rows 3–7 · 1×5  (under the weather widget) (see LAYOUT.md)
+  // grid: col 2 · rows 3–7 · 1×5 — below the weather widget (see LAYOUT.md)
   top 190px
-  left 670px
+  left 340px
 
   color var(--text, #fff)
   text-shadow: 0 1px 1px rgba(20, 1, 1, 0.2)
@@ -57,8 +57,11 @@ style: """
     position relative        // anchor the countdown ring (top-right)
     display flex
     flex-direction column
-    width 320px
-    height 440px          // 5 panels tall: 5·80 + 4·10 (see LAYOUT.md)
+    // Sized from the grid tokens the layout-controller publishes, with the old
+    // literals as fallbacks so this widget still works standalone. The height calc
+    // spells out what 440px meant: 5 rows tall, 5·UNIT + 4·GAP (see LAYOUT.md).
+    width var(--grid-col, 320px)
+    height calc(var(--grid-unit, 80px) * 5 + var(--grid-gap, 10px) * 4)
     overflow hidden
     padding 9px 10px 10px
 
